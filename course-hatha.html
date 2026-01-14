@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Хатха-йога</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="page-course">
+    <header>
+        <div class="logo">YO.ME</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="plans.html">Планы обучения</a></li>
+                <li><a href="courses.html">Курсы</a></li>
+                <li><a href="booking.html" class="entrance btn">Записаться</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="courseApp">
+        <section class="course-hero">
+            <div class="hero-inner">
+                <h1 class="course-page-title">Курс по Хатха-йоге</h1>
+                <p class="subtitle">Классическая практика для начинающих — базовые асаны, дыхание и осознанность</p>
+            </div>
+        </section>
+        <main class="course-main" id="courseApp">
+            <!-- Левая часть: просмотр урока (статья или видео) -->
+            <section class="lesson-view" id="lessonView" aria-live="polite">
+                <div class="lesson-header">
+                    <div class="lesson-title" id="lessonTitle">Загрузка...</div>
+                    <div class="lesson-meta" id="lessonMeta">—</div>
+                </div>
+
+                <div class="lesson-content" id="lessonContent">
+                    <!-- Сюда подгружается статья или видео -->
+                </div>
+
+                <div class="actions" id="lessonActions" style="display:none;">
+                    <button class="btn ghost" id="prevBtn" type="button" aria-label="Предыдущий урок">← Предыдущий</button>
+                    <button class="btn primary" id="nextBtn" type="button" aria-label="Следующий урок">Следующий →</button>
+                </div>
+            </section>
+
+            <aside class="tracklist" aria-label="Трек-лист курса">
+                <div class="card">
+                    <h4>Трек-лист курса — 8 занятий</h4>
+                    <div class="lessons" id="lessonsList" role="list">
+
+                    </div>
+
+                    <div class="note">
+                        <p>Всего уроков: <strong id="lessonsCount">0</strong></p>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <script src="course.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись на занятие — YO.ME</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="page-inner">
+    <header>
+        <div class="logo">YO.ME</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="plans.html">Планы обучения</a></li>
+                <li><a href="courses.html">Курсы</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Запись на практику</h1>
+            <p class="subtitle">Заполните форму, чтобы забронировать коврик (онлайн)</p>
+        </section>
+
+        <div class="booking-wrapper">
+            <form id="booking-form">
+                <div class="form-row">
+                    <label>
+                        Ваше имя *
+                        <input type="text" name="name" required placeholder="Иван Иванов" />
+                    </label>
+                    <label>
+                        Телефон *
+                        <input type="tel" name="phone" required placeholder="+375 (99) 000-00-00" />
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label>
+                        Тип занятия
+                        <select name="type" id="class-type">
+                            <option value="trial">Пробное занятие</option>
+                            <option value="group">Групповая практика</option>
+                            <option value="individual">Индивидуальное занятие</option>
+                        </select>
+                    </label>
+                    <label>
+                        Направление / План
+                        <select name="direction" id="direction-select">
+                            <option value="hatha">Хатха-йога</option>
+                            <option value="vinyasa">Виньяса-флоу</option>
+                            <option value="back">Здоровая спина</option>
+                            <option value="meditation">Медитация</option>
+                            <option value="plan-basic">План: Базовый</option>
+                            <option value="plan-pro">План: Продвинутый</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label>
+                        Дата
+                        <input type="date" name="date" required />
+                    </label>
+                    <label>
+                        Предпочтительное время
+                        <select name="time">
+                            <option value="morning">Утро (07:00 - 11:00)</option>
+                            <option value="day">День (12:00 - 16:00)</option>
+                            <option value="evening">Вечер (17:00 - 21:00)</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label>
+                    Комментарии / Ограничения по здоровью
+                    <textarea name="comments" rows="3" placeholder="Например: боли в пояснице, беременность..."></textarea>
+                </label>
+
+                <button type="submit" class="btn primary" style="width: 100%; margin-top: 20px;">Подтвердить запись</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const typeParam = params.get('type');
+        if (typeParam) {
+            const select = document.getElementById('class-type');
+            if (select) select.value = typeParam;
+        }
+
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Ваша заявка принята! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+    </script>
+</body>
+
+</html>
